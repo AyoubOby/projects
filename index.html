@@ -106,9 +106,13 @@ function showDetails(p) {
   const body = el('div', 'body'), actions = el('div', 'actions');
   const title = el('h2', '', p.title); title.id = 'info-title';
   if (p.link) {
-    const go = el('a', 'btn', /APK|mediafire/.test(p.platform + p.link) ? 'Download' : 'Open');
-    go.href = p.link; go.target = '_blank'; go.rel = 'noopener';
-    actions.append(go);
+    const add = (text, url) => {
+      const go = el('a', 'btn', text);
+      go.href = url; go.target = '_blank'; go.rel = 'noopener';
+      actions.append(go);
+    };
+    add(p.pc ? 'Download for Android' : /APK|mediafire/.test(p.platform + p.link) ? 'Download' : 'Open', p.link);
+    if (p.pc) add('Download for PC', p.pc);
   } else actions.append(el('span', '', 'Coming soon'));
   const close = el('button', '', 'Close'); close.onclick = () => info.close();
   actions.append(close);
