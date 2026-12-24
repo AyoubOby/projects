@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ayoub · Games, websites and apps</title>
+<link rel="icon" type="image/png" href="1.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14161b;--soft:#525a68;--line:#dfe2e8;--accent:#765800;--fill:#e9c552}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d11;--card:#14171e;--text:#f2f3f5;--soft:#a3abb9;--line:#272c36;--accent:#e9c552}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+nav a{text-decoration:none;font-weight:500;padding:8px 0 8px 18px}
+h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15}
+header{padding:56px 0 44px}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);max-width:15ch;margin-bottom:16px}
+header p{color:var(--soft);max-width:55ch;margin-bottom:24px}
+.btn{display:inline-block;background:var(--fill);color:#171200;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+input{flex:1 1 200px;margin-left:auto;max-width:300px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none}
+a.card:hover{border-color:var(--accent)}
+.art{aspect-ratio:4/3;display:grid;place-items:center;font-size:2.4rem;color:var(--accent);border-bottom:1px solid var(--line)}
+.art img{width:100%;height:100%;object-fit:cover}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{color:var(--soft);font-size:.93rem;flex:1}
+.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soft)}
+.meta b{color:var(--accent)}
+#empty{padding:30px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;display:flex;flex-wrap:wrap;gap:20px;color:var(--soft)}
+button.card{padding:0;text-align:left;font:inherit;line-height:1.6}
+button.card:hover{border-color:var(--accent)}
+.card .art,.card .body{width:100%}
+dialog{margin:auto;width:min(620px,calc(100% - 24px));max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px}
+dialog::backdrop{background:rgb(0 0 0/.65)}
+dialog .art{font-size:3.5rem}
+dialog .body{gap:14px}
+dialog .body p{white-space:pre-line}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <span class="brand">Ayoub</span>
+  <div><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+</nav>
+<main class="wrap">
+  <header>
+    <h1>Games, websites and apps I’ve built</h1>
+    <p>Hi, I’m Ayoub, a web and software developer. Try my Android games, browse my websites, or get in touch to build something together.</p>
+    <a class="btn" href="#projects">See my projects</a>
+  </header>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="tools">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="game" aria-pressed="false">Games</button>
+      <button data-f="web" aria-pressed="false">Websites</button>
+      <button data-f="app" aria-pressed="false">Apps</button>
+      <input id="search" type="search" placeholder="Search projects" aria-label="Search projects">
+    </div>
+    <div id="grid"></div>
+    <p id="empty" hidden>No projects match. Try another word or choose All.</p>
+  </section>
+  <footer id="contact">
+    <a href="https://github.com/ayouboby" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+    <a href="https://www.instagram.com/ayoub_0by/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+    <span>© 2026 Ayoub</span>
+  </footer>
+</main>
+<dialog id="info" aria-labelledby="info-title"></dialog>
+<script src="projects.js"></script>
+<script>
+const grid = document.getElementById('grid'), search = document.getElementById('search');
+let filter = 'all';
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+function picture(p, src) {
+  const art = el('div', 'art'), icon = el('i', 'fa-solid fa-' + p.icon);
+  if (!src) { art.append(icon); return art; }
+  const img = el('img'); img.src = src; img.alt = p.title + ' screenshot';
+  img.onerror = () => img.replaceWith(icon);
+  art.append(img);
+  return art;
+}
+const info = document.getElementById('info');
+info.onclick = e => { if (e.target === info) info.close(); };
+function showDetails(p) {
+  const body = el('div', 'body'), actions = el('div', 'actions');
+  const title = el('h2', '', p.title); title.id = 'info-title';
+  if (p.link) {
+    const go = el('a', 'btn', /APK|mediafire/.test(p.platform + p.link) ? 'Download' : 'Open');
+    go.href = p.link; go.target = '_blank'; go.rel = 'noopener';
+    actions.append(go);
+  } else actions.append(el('span', '', 'Coming soon'));
+  const close = el('button', '', 'Close'); close.onclick = () => info.close();
+  actions.append(close);
+  body.append(title, el('span', '', p.platform), el('p', '', p.details || p.text), actions);
+  info.replaceChildren(picture(p, p.image), body);
+  info.showModal();
+}
+function render() {
+  const q = search.value.trim().toLowerCase();
+  const list = PROJECTS.filter(p => (filter === 'all' || p.type === filter) &&
+    (p.title + ' ' + p.text + ' ' + p.platform).toLowerCase().includes(q));
+  grid.replaceChildren(...list.map(p => {
+    const isGame = p.type === 'game';
+    const card = el(isGame ? 'button' : p.link ? 'a' : 'article', 'card');
+    if (isGame) { card.type = 'button'; card.onclick = () => showDetails(p); }
+    else if (p.link) { card.href = p.link; card.target = '_blank'; card.rel = 'noopener'; }
+    const art = picture(p, p.image);
+    const body = el('div', 'body'), meta = el('div', 'meta');
+    const action = isGame ? 'View details' : !p.link ? 'Coming soon' : /APK|mediafire/.test(p.platform + p.link) ? 'Download' : 'Open';
+    meta.append(el('span', '', p.platform), el('b', '', action));
+    body.append(el('h3', '', p.title), el('p', '', p.text), meta);
+    card.append(art, body);
+    return card;
+  }));
+  document.getElementById('empty').hidden = list.length > 0;
+}
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+});
+search.oninput = render;
+render();
+</script>
+</body>
+</html>
