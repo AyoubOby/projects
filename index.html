@@ -113,6 +113,7 @@ function showDetails(p) {
     };
     add(p.pc ? 'Download for Android' : /APK|mediafire/.test(p.platform + p.link) ? 'Download' : 'Open', p.link);
     if (p.pc) add('Download for PC', p.pc);
+    if (p.web) add('Play in browser', p.web);
   } else actions.append(el('span', '', 'Coming soon'));
   const close = el('button', '', 'Close'); close.onclick = () => info.close();
   actions.append(close);

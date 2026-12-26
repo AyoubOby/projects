@@ -2,13 +2,15 @@
 //   type:  "game", "web" or "app"
 //   link:  web address or file (leave "" to show "Coming soon")
 //   pc:    optional second download for a PC version (link is then the Android one)
+//   web:   optional link to a browser version
 //   image: optional screenshot, e.g. "images/drift.jpg" (leave it out to show the icon)
 //   details: longer description shown when a game is pressed (empty = uses text)
 //   icon:  any free solid icon name from fontawesome.com/icons
 const PROJECTS = [
   { title: "Drift King", image: "images/drift-king.jpg",
-    details: "", type: "game", icon: "flag-checkered", platform: "PC and Android", link: "https://www.mediafire.com/file/p4c1073sil82h7n/DriftKing.zip/file",
-    pc: "https://www.mediafire.com/file/aos6se2be4630rt/DriftKing.exe/file",
+    details: "", type: "game", icon: "flag-checkered", platform: "PC, Android and browser", link: "https://github.com/AyoubOby/driftking/releases/latest/download/DriftKing.apk",
+    pc: "https://github.com/AyoubOby/driftking/releases/latest/download/DriftKing-Setup.exe",
+    web: "https://ayouboby.github.io/driftking/",
     text: "A drifting and racing game." },
   { title: "Backrooms Mobile", image: "images/backrooms.png",
     details: "", type: "game", icon: "ghost", platform: "Android APK",
